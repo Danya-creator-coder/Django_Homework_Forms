@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Зворотний зв’язок</title>
+    <link rel="stylesheet" href="/static/feedback.css">
+</head>
+<body>
+<div class="container">
+
+    <h2>Форма зворотного зв’язку</h2>
+
+    {% if message %}
+        <div class="alert">{{ message }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+            {{ form.name.label_tag }}
+            {{ form.name }}
+            {% if form.name.errors %}
+                <div class="error">{{ form.name.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.email.label_tag }}
+            {{ form.email }}
+            {% if form.email.errors %}
+                <div class="error">{{ form.email.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.message.label_tag }}
+            {{ form.message }}
+            {% if form.message.errors %}
+                <div class="error">{{ form.message.errors.0 }}</div>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn">Надіслати</button>
+    </form>
+
+    <hr>
+
+    <h3>Усі відгуки:</h3>
+    {% for fb in feedback_list %}
+        <div class="feedback-item">
+            <strong>{{ fb.name }}</strong> ({{ fb.created_at|date:"Y-m-d H:i" }})<br>
+            {{ fb.message }}
+        </div>
+    {% empty %}
+        <p>Ще немає відгуків.</p>
+    {% endfor %}
+
+</div>
+</body>
+</html>
